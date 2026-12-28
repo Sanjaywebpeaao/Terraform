@@ -1,5 +1,5 @@
 module "resource_block" {
-  source   = "../../child/resource_group"
+  source   = "../../child/Monitoring & Logging Module/network/resource_group"
   resource = var.resource
 }
 
@@ -14,32 +14,32 @@ module "stg_container" {
 }
 
 module "acr" {
-  source                     = "../../child/acr"
+  source                     = "../../child/Azurerm_acr"
   azurerm_container_registry = var.azurerm_container_registry
 }
 
 module "network" {
-  source = "../../child/vnet"
-  vnsg   = var.vnsg
-  vnet   = var.vnet
+  source = "../../child/Monitoring & Logging Module/network/vnet"
+
+  vnet = var.vnet
 }
 
 module "subnet" {
-  source = "../../child/subnet"
+  source = "../../child/Monitoring & Logging Module/network/subnet"
   subnet = var.subnet
 }
 
 module "pip" {
   source = "../../child/azurerm_pip"
-  pip = var.pip
+  pip    = var.pip
 }
 
 module "nic" {
   source = "../../child/azurerm_nic"
-  nic = var.nic
+  nic    = var.nic
 }
 
 module "vm" {
-  source = "../../child/compute/vm"
-  vm = var.vm
+  source = "../../child/Compute/vm"
+  vm     = var.vm
 }
